@@ -26,8 +26,8 @@ function LetterOverlay({ content, origin, onClose }) {
     isOpen,
     {
       startDelay: TYPING_DELAY,
-      characterDelay: 26,
-      linePause: 800,
+      characterDelay: 48,
+      linePause: 1100,
       reducedMotion: shouldReduceMotion,
     },
   )

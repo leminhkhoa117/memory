@@ -22,9 +22,9 @@ function StoryExperience() {
         <FirstMeet content={story.firstMeet} />
         <MemoryGallery content={story.gallery} />
         <Listening content={story.listening} />
-        <Doubt content={story.doubt} />
+        <Doubt content={story.behindScenes} />
         <VideoMoment content={story.video} />
-        <Confession content={story.confession} />
+        <Confession content={story.letter} />
       </main>
     </div>
   )

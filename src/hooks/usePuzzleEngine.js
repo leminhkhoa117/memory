@@ -1,97 +1,53 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { DIGITS } from '../data/keepsakes'
 
-const LOCK_DELAY = 760
-const DIAL_DELAY = 520
-
-// Người chơi ghép lần lượt từng số. Chỉ số đang hoạt động mới có vị trí đích,
-// nhờ vậy một vật kỷ niệm có thể được dùng lại ở nhiều số khác nhau.
-export function usePuzzleEngine(digits, { onSnap, onLock, onAllFound } = {}) {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [placedIds, setPlacedIds] = useState([])
-  const [revealed, setRevealed] = useState([])
-  const [absorbing, setAbsorbing] = useState([])
-  const [roundKey, setRoundKey] = useState(0)
-  const [phase, setPhase] = useState('assembling')
-
-  const callbacks = useRef({ onSnap, onLock, onAllFound })
-  callbacks.current = { onSnap, onLock, onAllFound }
-
-  const activeDigit = activeIndex < digits.length ? digits[activeIndex] : null
-
-  const placePart = useCallback(
-    (itemId) => {
-      let accepted = false
-
-      setPlacedIds((prev) => {
-        if (prev.includes(itemId)) {
-          return prev
-        }
-        accepted = true
-        return [...prev, itemId]
-      })
-
-      if (accepted) {
-        callbacks.current.onSnap?.()
-      }
-
-      return accepted
-    },
-    [],
-  )
+export function usePuzzleEngine({ playSnap, playLock, playError, playReveal }) {
+  const [index, setIndex] = useState(0)
+  const [placed, setPlaced] = useState([])
+  const [feedback, setFeedback] = useState('')
+  const [solved, setSolved] = useState(false)
+  const digit = DIGITS[index]
+  const locked = digit && placed.length === digit.parts.length
+  const next = digit?.parts.find(part => !placed.includes(part.id))
 
   useEffect(() => {
-    if (!activeDigit || placedIds.length < activeDigit.parts.length) {
-      return undefined
-    }
-
-    callbacks.current.onLock?.()
-    setAbsorbing(activeDigit.parts.map((part) => part.itemId))
-
+    if (!locked) return
+    playLock()
     const timer = window.setTimeout(() => {
-      setRevealed((prev) => [...prev, activeDigit.value])
-      setPlacedIds([])
-      setAbsorbing([])
-      setRoundKey((key) => key + 1)
-      setActiveIndex((index) => index + 1)
-    }, LOCK_DELAY)
-
+      setIndex(index + 1)
+      setPlaced([])
+      setFeedback('')
+      if (index + 1 === DIGITS.length) playReveal()
+    }, 1350)
     return () => window.clearTimeout(timer)
-  }, [activeDigit, placedIds])
+  }, [index, locked, playLock, playReveal])
 
   useEffect(() => {
-    if (activeIndex < digits.length || phase !== 'assembling') {
-      return undefined
-    }
-
-    const timer = window.setTimeout(() => {
-      setPhase('dial')
-      callbacks.current.onAllFound?.()
-    }, DIAL_DELAY)
-
+    if (!next) return
+    const timer = window.setTimeout(() => setFeedback('hint'), 22000)
     return () => window.clearTimeout(timer)
-  }, [activeIndex, digits.length, phase])
+  }, [next])
 
-  const nextHintItemId = useMemo(() => {
-    if (!activeDigit) {
-      return null
+  const tryPiece = id => {
+    if (!digit || locked || placed.includes(id)) return false
+    if (!digit.parts.some(part => part.id === id)) {
+      playError()
+      setFeedback('miss')
+      return false
     }
-    return activeDigit.parts.find((part) => !placedIds.includes(part.itemId))?.itemId ?? null
-  }, [activeDigit, placedIds])
-
-  const completeDial = useCallback(() => setPhase('success'), [])
+    playSnap()
+    setPlaced(previous => previous.includes(id) ? previous : [...previous, id])
+    setFeedback('')
+    return true
+  }
 
   return {
-    phase,
-    activeDigit,
-    activeIndex,
-    placedIds,
-    absorbing,
-    revealed,
-    roundKey,
-    nextHintItemId,
-    placePart,
-    completeDial,
+    index, placed, digit, locked, tryPiece, solved, feedback,
+    hint: feedback === 'hint' ? next : null,
+    showHint: () => setFeedback('hint'),
+    solve: () => {
+      playReveal()
+      setSolved(true)
+    },
   }
 }
-
-export default usePuzzleEngine

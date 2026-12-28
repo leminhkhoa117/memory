@@ -1,6 +1,6 @@
 import { motion as Motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useSequentialTypewriter } from '../../hooks/useSequentialTypewriter'
 import WaxSeal from './WaxSeal'
@@ -19,18 +19,32 @@ const TYPING_DELAY = 2700
 
 function LetterOverlay({ content, origin, onClose }) {
   const [isOpen, setIsOpen] = useState(false)
+  const sheetRef = useRef(null)
+  const manualScroll = useRef(false)
   const shouldReduceMotion = useReducedMotion()
+  const foldedScale = Math.min(0.7, TARGET_WIDTH / Math.min(680, window.innerWidth * 0.94))
 
   const { typedLines, activeLineIndex, isComplete } = useSequentialTypewriter(
     content.lines,
     isOpen,
     {
       startDelay: TYPING_DELAY,
-      characterDelay: 48,
-      linePause: 1100,
+      characterDelay: 20,
+      linePause: 430,
       reducedMotion: shouldReduceMotion,
     },
   )
+
+  // Theo từng đoạn khi thư đang viết, dừng cuộn tự động nếu người đọc tự kéo.
+  useEffect(() => {
+    const sheet = sheetRef.current
+    if (!sheet || shouldReduceMotion || manualScroll.current) return
+    const line = sheet.querySelectorAll('.letter-sheet__line')[activeLineIndex]
+    const bottom = isComplete ? sheet.scrollHeight : line && line.offsetTop + line.offsetHeight + 24
+    if (bottom > sheet.scrollTop + sheet.clientHeight) {
+      sheet.scrollTo({ top: bottom - sheet.clientHeight, behavior: 'smooth' })
+    }
+  }, [activeLineIndex, isComplete, shouldReduceMotion])
 
   // Bắt đầu đúng chỗ phong thư nằm trong sổ rồi mới bay ra giữa màn hình.
   const from = useMemo(() => {
@@ -95,12 +109,15 @@ function LetterOverlay({ content, origin, onClose }) {
 
       {/* Tờ thư nằm sẵn trong lòng phong bì, trồi lên rồi mới mở ra trước màn hình. */}
       <Motion.article
+        ref={sheetRef}
+        onWheel={() => { manualScroll.current = true }}
+        onTouchMove={() => { manualScroll.current = true }}
         className="letter-sheet"
         initial={false}
         animate={{
           x: '-50%',
           y: isOpen ? ['0%', '-20%', '-20%', '-50%'] : '0%',
-          scaleX: isOpen ? [0.7, 0.7, 0.7, 1] : 0.7,
+          scaleX: isOpen ? [foldedScale, foldedScale, foldedScale, 1] : foldedScale,
           scaleY: isOpen ? [0.18, 0.18, 0.18, 1] : 0.18,
           opacity: isOpen ? [0, 1, 1, 1] : 0,
         }}

@@ -103,7 +103,6 @@ const NotepadFlip = forwardRef(function NotepadFlip(
                     <PageContent
                       page={page}
                       isActive={pageIndex === index}
-                      shouldLoad={isNear}
                       onOpenLetter={onOpenLetter}
                       onOpenPhoto={onOpenPhoto}
                     />

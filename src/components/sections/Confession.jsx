@@ -229,7 +229,7 @@ function Confession({ content }) {
                 animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? -12 : 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
               >
-                <p>Những gì anh cần nói đều gói gọn ở đây, hãy bấm vào để mở thư nhé</p>
+                <p>Fan để lại một lá thư ở đây. Chạm để mở nhé!</p>
                 <ArrowDown size={23} strokeWidth={1.4} />
               </Motion.div>
               <div className="envelope__pocket" />

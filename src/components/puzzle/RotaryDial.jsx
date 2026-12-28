@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from 'react'
 const HOLES = Array.from({ length: 10 }, (_, index) => ({
   index,
   digit: index === 9 ? '0' : String(index + 1),
-  angle: 30 - index * 27,
+  angle: 30 - index * 30,
 }))
 
 const STOP_ANGLE = 57
 const RADIUS = 37
-const FORWARD_MS = 400
-const RETURN_MS = 520
+const FORWARD_MS = 250
+const RETURN_MS = 310
 
 const toPoint = (angle) => {
   const radians = (angle * Math.PI) / 180
@@ -39,27 +39,19 @@ function RotaryDial({ label, helper, answer, onSolved, onTick, onError, onClose 
   }
 
   const registerDigit = (digit) => {
-    setEntered((previous) => {
-      const next = [...previous, digit]
-
-      if (next.length < answer.length) {
-        return next
-      }
-
-      if (next.every((value, index) => value === answer[index])) {
-        schedule(() => onSolved?.(), 260)
-        return next
-      }
-
-      onError?.()
-      setHasError(true)
-      schedule(() => {
-        setHasError(false)
-        setEntered([])
-      }, 700)
-
-      return next
-    })
+    const next = [...entered, digit]
+    setEntered(next)
+    if (next.length < answer.length) return
+    if (next.every((value, index) => value === answer[index])) {
+      schedule(onSolved, 260)
+      return
+    }
+    onError?.()
+    setHasError(true)
+    schedule(() => {
+      setHasError(false)
+      setEntered([])
+    }, 1400)
   }
 
   const handleDial = (hole) => {
@@ -92,7 +84,7 @@ function RotaryDial({ label, helper, answer, onSolved, onTick, onError, onClose 
     >
       <div className="rotary__head">
         <p className="rotary__label">{label}</p>
-        <p className="rotary__helper">{helper}</p>
+        <p className="rotary__helper" role="status">{hasError ? 'Chưa đúng rồi. Quay lại từ đầu nhé!' : helper}</p>
         <button type="button" className="rotary__close" onClick={onClose} aria-label="Đóng bàn quay số">
           <X size={18} strokeWidth={1.7} />
         </button>
@@ -121,7 +113,7 @@ function RotaryDial({ label, helper, answer, onSolved, onTick, onError, onClose 
               className="rotary__hole"
               style={toPoint(hole.angle)}
               onClick={() => handleDial(hole)}
-              disabled={isBusy}
+              aria-disabled={isBusy || entered.length === answer.length}
               aria-label={`Quay số ${hole.digit}`}
             >
               {hole.digit}
@@ -129,7 +121,7 @@ function RotaryDial({ label, helper, answer, onSolved, onTick, onError, onClose 
           ))}
         </Motion.div>
 
-        <span className="rotary__hub" aria-hidden="true" />
+        <span className="rotary__hub">{answer.join('')}</span>
       </Motion.div>
 
       <div className="rotary__readout" aria-live="polite">

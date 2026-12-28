@@ -1,6 +1,6 @@
 import HTMLFlipBook from 'react-pageflip'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useNotebookSize } from '../../hooks/useNotebookSize'
@@ -146,6 +146,18 @@ function Notebook({ content }) {
     >
       <span className="notebook__desk" aria-hidden="true" />
 
+      {!import.meta.env.OFFLINE_BOOK && (
+        <a
+          className="notebook__save"
+          href={`${import.meta.env.BASE_URL}so-ky-niem.html`}
+          download="so-ky-niem.html"
+          title="Tải tệp HTML để mở lại bằng trình duyệt khi không có mạng"
+          style={{ '--page-width': isPad ? '50%' : `${size?.width ?? 0}px` }}
+        >
+          <Download aria-hidden="true" size={17} /> Lưu cuốn sổ
+        </a>
+      )}
+
       {/* Bộ lọc làm nhoè viền để mảnh giấy trông như bị xé tay. */}
       <svg className="nb-defs" aria-hidden="true" focusable="false">
         <defs>
@@ -220,7 +232,6 @@ function Notebook({ content }) {
                 const bookIndex = index + 1
                 const isActive =
                   bookIndex === pageIndex || (!size.isPortrait && bookIndex === pageIndex + 1)
-                const shouldLoad = Math.abs(bookIndex - pageIndex) <= 2
 
                 return (
                   <NotebookPage key={page.id} side={index % 2 === 0 ? 'left' : 'right'}>
@@ -230,7 +241,6 @@ function Notebook({ content }) {
                       <PageContent
                         page={page}
                         isActive={isActive}
-                        shouldLoad={shouldLoad}
                         onOpenLetter={handleOpenLetter}
                         onOpenPhoto={handleOpenPhoto}
                       />

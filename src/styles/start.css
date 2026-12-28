@@ -1,233 +1,197 @@
-/* ==========================================================================
-   Màn hình mở đầu trước minigame
-   ========================================================================== */
-
 .start {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  color: #fff3db;
   background:
-    radial-gradient(circle at 50% 8%, rgba(226, 216, 194, 0.13), transparent 55%),
-    linear-gradient(168deg, #4a453c 0%, #332f29 46%, #1d1b18 100%);
+    radial-gradient(ellipse at 35% 20%, #7c684b66, transparent 65%),
+    repeating-linear-gradient(96deg, #ffeec005 0 3px, transparent 3px 17px),
+    linear-gradient(155deg, #4a4135, #211e1a 95%);
 }
 
-.start::before {
+.start::before,
+.start__cover::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle at 18% 24%, rgba(120, 102, 74, 0.2), transparent 44%),
-    radial-gradient(circle at 84% 72%, rgba(96, 84, 62, 0.18), transparent 46%),
-    repeating-linear-gradient(96deg, rgba(228, 216, 190, 0.02) 0 3px, transparent 3px 17px);
-}
-
-.start::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.22;
   mix-blend-mode: overlay;
-  box-shadow: inset 0 0 190px rgba(12, 10, 8, 0.7);
 }
 
-/* Quầng đèn bàn hắt từ trên xuống. */
 .start__lamp {
   position: absolute;
-  top: -34%;
-  left: 50%;
-  width: min(120vw, 900px);
-  height: min(90vh, 720px);
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(244, 226, 190, 0.16), transparent 68%);
+  inset: 0;
+  background: radial-gradient(ellipse at 38% -25%, #ffe7b926, transparent 62%);
   pointer-events: none;
 }
 
 .start__inner {
   position: relative;
-  z-index: 3;
-  width: min(100% - 40px, 640px);
-  max-height: 100%;
-  padding: 32px 0;
-  overflow-y: auto;
-  text-align: center;
-  color: #e8e0cf;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(10vw, 132px);
+  width: min(90%, 1060px);
+  padding: 72px 0;
 }
 
-.start__eyebrow {
-  margin: 0 0 14px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 0.66rem;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: rgba(216, 203, 176, 0.6);
+.start__book {
+  flex: none;
+  width: min(34vw, 48vh, 370px);
+  aspect-ratio: 4 / 5;
+  container-type: inline-size;
+}
+
+.start__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-7deg);
+  border-radius: 2% 5% 5% 2%;
+  background:
+    linear-gradient(90deg, #1a261dae, transparent 2%, #fff5d613 5%, #19211a61 6%, #fff4cb21 7%, transparent 10%),
+    repeating-linear-gradient(0deg, transparent 0 2px, #0c201919 2px 3px),
+    repeating-linear-gradient(90deg, transparent 0 2px, #f9edd416 2px 3px),
+    #526457;
+  box-shadow: inset 0 3px 4px #fffad540, 1px 3px 1px #253025, 2px 6px 1px #e2d3b0,
+    3px 9px 1px #b8a889, 3px 13px 2px #354034, 5px 25px 38px #120c07a8;
+}
+
+.start__cover::after {
+  content: '';
+  position: absolute;
+  inset: 3% 4% 3% 10%;
+  border: 1px dashed #f6e4b775;
+  border-radius: 3%;
+}
+
+.start__compass {
+  position: absolute;
+  width: 78%;
+  left: 14%;
+  color: #e7ca8e;
+  opacity: .79;
+}
+
+.start__lock {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1.1cqw;
+  margin: 0 0 0 7%;
+  padding: 3cqw 6cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(175deg, #ffdfa0, #c1985a 35%, #8d6033 74%, #dfb675);
+  box-shadow: inset 0 1px 2px #fff5c8, 0 3px 1px #70461e, 1px 9px 12px #130a0480;
+}
+
+.start__lock::before, .start__lock::after {
+  content: '';
+  position: absolute;
+  top: 46%;
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: linear-gradient(45deg,#f2d293 40%,#573719 41% 59%,#ae814b 60%);
+  box-shadow: 0 1px 2px #472610;
+}
+
+.start__lock::before { left: 2cqw; }
+.start__lock::after { right: 2cqw; }
+
+.start__lock span {
+  width: 10cqw;
+  text-align: center;
+  border-radius: 1cqw;
+  background: linear-gradient(#130f0a, #504438 28%, #281f17 63%, #100b07);
+  box-shadow: inset 0 2px 4px #100903, 0 1px 1px #ebcf94;
+  color: #ffe5b2;
+  font: 500 8cqw/1.9 'Lora', serif;
+}
+
+.start__message {
+  max-width: 405px;
 }
 
 .start__title {
+  position: relative;
+  display: inline-block;
   margin: 0 0 22px;
-  font-family: 'Lora', serif;
-  font-weight: 500;
-  font-size: clamp(1.7rem, 5.4vw, 2.6rem);
-  line-height: 1.28;
-  color: #f2e9d6;
-  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.45);
+  font: italic 500 clamp(32px, 4.2vw, 52px)/1.25 'Lora', serif;
 }
 
-.start__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.start__line + .start__line {
+  font: 400 clamp(1.3rem, 2vw, 1.55rem)/1.4 'Patrick Hand', cursive;
+  color: #f4d298;
+  margin-top: 14px;
 }
 
 .start__line {
-  margin: 0;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: clamp(0.9rem, 2.6vw, 1rem);
-  line-height: 1.75;
-  color: rgba(226, 214, 189, 0.74);
-}
-
-.start__rule {
-  display: block;
-  width: 64px;
-  height: 1px;
-  margin: 30px auto;
-  background: linear-gradient(to right, transparent, rgba(226, 214, 189, 0.45), transparent);
-}
-
-.start__steps {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin: 0 0 34px;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.start__step {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  padding: 12px 18px;
-  border: 1px solid rgba(226, 214, 189, 0.12);
-  border-radius: 10px;
-  background: rgba(24, 21, 18, 0.32);
-}
-
-.start__step-index {
-  flex: none;
-  font-family: 'Patrick Hand', cursive;
-  font-size: 1.3rem;
-  color: rgba(240, 226, 196, 0.72);
-}
-
-.start__step-text {
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: clamp(0.84rem, 2.4vw, 0.94rem);
-  line-height: 1.7;
-  color: rgba(226, 214, 189, 0.78);
-}
-
-.start__action {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+  margin: 0 0 8px;
+  font: 400 clamp(1rem, 1.4vw, 1.15rem)/1.65 'Nunito Sans', sans-serif;
+  color: #f4e6cf;
+  text-wrap: pretty;
 }
 
 .start__cta {
-  position: relative;
-  min-height: 52px;
-  padding: 14px 46px;
-  border: 1px solid rgba(240, 226, 196, 0.5);
-  border-radius: 999px;
-  background: rgba(240, 226, 196, 0.06);
-  color: #f4ead6;
-  font-family: 'Nunito Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 1px solid #ffdf9f;
+  border-radius: 6px;
+  background: #f6ce87;
+  box-shadow: 0 6px 14px #1e140b44;
+  color: #3e2e1d;
+  font: 600 1rem/1.5 'Nunito Sans', sans-serif;
+  transition: transform .2s, background-color .2s;
 }
 
-.start__cta:hover,
-.start__cta:focus-visible {
-  background: rgba(240, 226, 196, 0.14);
-  border-color: rgba(240, 226, 196, 0.85);
+.start__cta:hover, .start__cta:focus-visible {
   transform: translateY(-2px);
+  background: #ffe0a7;
 }
 
-.start__cta-pulse {
-  position: absolute;
-  inset: -14px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(244, 226, 190, 0.24), transparent 68%);
-  animation: start-pulse 3.4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes start-pulse {
-  0%, 100% { opacity: 0.25; transform: scale(0.94); }
-  50% { opacity: 0.6; transform: scale(1.06); }
-}
-
-.start__note {
-  margin: 0;
-  font-family: 'Patrick Hand', cursive;
-  font-size: 1.05rem;
-  color: rgba(216, 203, 176, 0.58);
-}
-
-/* Vệt sáng quét khi rời màn hình. */
 .start__sweep {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 42vh;
-  transform: translateY(-50%);
-  transform-origin: center;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(248, 234, 205, 0.5) 45%,
-    rgba(248, 234, 205, 0.65) 52%,
-    transparent
-  );
-  filter: blur(26px);
-  opacity: 0;
+  position: fixed;
+  inset: 30% 0;
+  background: linear-gradient(transparent, #ffefcc, transparent);
   pointer-events: none;
   z-index: 4;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) and (orientation: portrait) {
   .start__inner {
-    width: calc(100% - 32px);
-    padding: 26px 0;
+    flex-direction: column;
+    gap: 7svh;
+    text-align: center;
+    padding: 6svh 0 76px;
   }
 
-  .start__steps {
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-
-  .start__step {
-    padding: 10px 14px;
-    gap: 10px;
-  }
+  .start__book { width: min(60vw, 31svh, 300px); }
+  .start__title { margin-bottom: 14px; }
+  .start__line { text-wrap: balance; }
+  .start__cta { margin-top: 14px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .start__cta-pulse {
-    animation: none;
-  }
+@media (max-height: 500px) and (orientation: landscape) {
+  .start__inner { padding: 25px 0; gap: 7vw; }
+  .start__title { margin-bottom: 10px; }
+  .start__cta { margin-top: 8px; }
+  .start__message { max-width: 48vw; }
+}
+
+@media (max-height: 650px) and (orientation: portrait) {
+  .start__inner { gap: 5svh; padding: 4svh 0 62px; }
+  .start__book { width: 26svh; }
+  .start__cta { padding: 11px 18px; }
 }

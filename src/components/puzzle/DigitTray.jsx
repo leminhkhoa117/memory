@@ -5,8 +5,8 @@ function DigitTray({ label, total, revealed }) {
 
   return (
     <div className="digit-tray">
-      <span className="digit-tray__label">{label}</span>
-      <div className="digit-tray__slots">
+      <span className="digit-tray__label" role="status">{label}</span>
+      <div className="digit-tray__slots" aria-live="polite">
         {slots.map((value, index) => (
           <div
             key={index}

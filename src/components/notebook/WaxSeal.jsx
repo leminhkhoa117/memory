@@ -1,10 +1,9 @@
-import { Heart } from 'lucide-react'
+import { CakeSlice } from 'lucide-react'
 
-/** Con dấu sáp hình trái tim, dùng chung cho bìa sổ và phong thư. */
 function WaxSeal({ className = '' }) {
   return (
     <span className={`wax-seal ${className}`.trim()} aria-hidden="true">
-      <Heart className="wax-seal__mark" fill="currentColor" strokeWidth={0} />
+      <CakeSlice className="wax-seal__mark" strokeWidth={1.7} />
     </span>
   )
 }

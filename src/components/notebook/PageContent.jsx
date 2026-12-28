@@ -31,7 +31,7 @@ function NotebookVideo({ page, isActive }) {
           playsInline
           loop
           preload={isActive ? 'metadata' : 'none'}
-          aria-label="Một khoảnh khắc đáng nhớ của hai chúng ta"
+          aria-label={page.eyebrow}
         />
       </div>
 
@@ -40,7 +40,7 @@ function NotebookVideo({ page, isActive }) {
   )
 }
 
-function PhotoFrame({ page, onOpenPhoto, shouldLoad }) {
+function PhotoFrame({ page, onOpenPhoto }) {
   return (
     <button
       type="button"
@@ -49,11 +49,12 @@ function PhotoFrame({ page, onOpenPhoto, shouldLoad }) {
       aria-label={`Mở lớn: ${page.alt}`}
     >
       <span className="nb-photo__tape" aria-hidden="true" />
+      {/* Trang bên dưới đã lộ ra trước khi hiệu ứng lật cập nhật số trang. */}
       <img
-        src={shouldLoad ? page.image : undefined}
+        src={page.image}
         alt={page.alt}
-        loading="lazy"
-        decoding="async"
+        style={{ objectPosition: page.position }}
+        loading="eager"
       />
     </button>
   )
@@ -85,11 +86,11 @@ function TextBlock({ page }) {
   )
 }
 
-function PageContent({ page, isActive, shouldLoad = true, onOpenLetter, onOpenPhoto }) {
+function PageContent({ page, isActive, onOpenLetter, onOpenPhoto }) {
   if (page.kind === 'photo') {
     return (
       <figure className="nb-media nb-photo">
-        <PhotoFrame page={page} onOpenPhoto={onOpenPhoto} shouldLoad={shouldLoad} />
+        <PhotoFrame page={page} onOpenPhoto={onOpenPhoto} />
 
         {page.caption && (
           <figcaption className="nb-media__caption">
@@ -104,7 +105,7 @@ function PageContent({ page, isActive, shouldLoad = true, onOpenLetter, onOpenPh
   if (page.kind === 'photoText') {
     return (
       <div className="nb-photo-text">
-        <PhotoFrame page={page} onOpenPhoto={onOpenPhoto} shouldLoad={shouldLoad} />
+        <PhotoFrame page={page} onOpenPhoto={onOpenPhoto} />
         <div className="nb-photo-text__body">
           <TextBlock page={page} />
         </div>
@@ -136,7 +137,7 @@ function PageContent({ page, isActive, shouldLoad = true, onOpenLetter, onOpenPh
       <div className="nb-letter">
         <p className="nb-paper__eyebrow">{page.eyebrow}</p>
 
-        <button type="button" className="nb-letter__envelope" onClick={onOpenLetter}>
+        <button type="button" aria-label="Cầm lá thư lên" className="nb-letter__envelope" onClick={onOpenLetter}>
           <span className="nb-letter__flap" aria-hidden="true" />
           <WaxSeal className="nb-letter__seal" />
         </button>

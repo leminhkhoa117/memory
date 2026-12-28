@@ -1,95 +1,90 @@
-const introPhoto = new URL('../image/khuyen.jpg', import.meta.url).href
-const firstPhoto = new URL('../image/1000001736.jpg', import.meta.url).href
-const secondPhoto = new URL('../image/1000001738.jpg', import.meta.url).href
-const thirdPhoto = new URL('../image/1000001739.jpg', import.meta.url).href
+const introPhoto = new URL('../image/ghe-da.jpg', import.meta.url).href
+const beachPhoto = new URL('../image/khuyen.jpg', import.meta.url).href
+const posePhoto = new URL('../image/tao-dang.jpg', import.meta.url).href
+const cafePhoto = new URL('../image/ca-phe.jpg', import.meta.url).href
+const boothPhoto = new URL('../image/1000001739.jpg', import.meta.url).href
 const memoryVideo = new URL('../image/lv_0_20260620105157.mp4', import.meta.url).href
 const notebookMusic = new URL(
-  '../music/lokenwarrior-river-romance-482803.mp3',
+  '../music/andriig-memories-memorial-memory-music-568184.mp3',
   import.meta.url,
 ).href
-const gameMusic = new URL(
+const gameMusic = import.meta.env.OFFLINE_BOOK ? null : new URL(
   '../music/the_mountain-france-romance-375982.mp3',
   import.meta.url,
 ).href
 
 export const story = {
   intro: {
-    eyebrow: 'Đôi lời anh muốn nói với em',
-    title: 'Anh đã suy nghĩ rất nhiều trước khi nói điều này.',
-    subtitle:
-      'Hy vọng là em có thể dành một chút thời gian để xem đến cuối.',
+    title: 'Người đẹp ơi,',
+    subtitle: 'Anh có hứa là bảo vệ đồ án xong sẽ ra Huế rủ em đi chơi mà do thời gian gấp quá nên anh không đi được. Anh xin lỗi nha.',
     background: introPhoto,
+    alt: 'Người đẹp cầm máy ảnh, ngồi trên ghế đá dưới tán cây',
   },
   firstMeet: {
-    chapter: { number: '01', label: 'Nơi câu chuyện bắt đầu' },
-    date: 'Một ngày rất đỗi bình thường',
-    title: 'Người đặc biệt.',
-    body:
-      'Anh chẳng nhớ mọi thứ đã bắt đầu như thế nào nữa, chỉ là... vào một ngày bình thường, những cuộc trò chuyện bình thường, không biết từ lúc nào em đã trở thành người đặc biệt trong mắt anh.',
-    image: firstPhoto,
-    imageAlt: 'Khoảnh khắc đầu tiên của hai chúng ta',
+    title: 'Hai ngày nữa anh về quê rồi.',
+    body: 'Đợt này em cũng không về Đà Nẵng được nên hai anh em mình không kịp gặp nhau. Anh nghĩ mãi không biết tặng em cái gì, thôi thì anh làm cái này gửi em, coi như một món quà tinh thần nho nhỏ nha.',
+    image: beachPhoto,
+    imageAlt: 'Người đẹp đứng nhìn ra biển',
+    position: '80% center',
   },
   gallery: {
-    chapter: { number: '02', label: 'Những ngày có em' },
-    title: 'Những lần được đi chơi cùng em',
-    intro:
-      'Có thể với em nó chỉ là những tấm ảnh bình thường, nhưng mà với anh thì nó còn là cảm giác khi được ở cạnh em.',
+    title: 'Anh mới để ý cái này nè.',
+    intro: 'Nãy anh ngồi lựa hình để bỏ vô đây mới thấy hình như em chụp hình ở đâu cũng có một kiểu tạo dáng y chang nhau. Em coi thử anh nói đúng không.',
     moments: [
       {
-        image: secondPhoto,
-        alt: 'Hai người cùng lưu lại một khoảnh khắc vui vẻ',
+        image: cafePhoto,
+        alt: 'Người đẹp chống cằm bên ly cà phê',
         index: '01',
-        caption: 'Khung hình có em là khung hình đẹp nhất.',
+        caption: 'Tấm này thì chống cằm nè.',
       },
       {
-        image: firstPhoto,
-        alt: 'Hai người ngồi cạnh nhau cùng bó hoa',
+        image: posePhoto,
+        alt: 'Người đẹp mặc áo trắng, chống má bên mô hình lớn',
         index: '02',
-        caption: 'Mỗi phút giây bên em đều là khoảnh khắc đáng nhớ.',
+        caption: 'Tấm này cũng vậy, được cái có đổi tay.',
       },
       {
-        image: thirdPhoto,
+        image: boothPhoto,
         alt: 'Hai người đeo kính trắng tạo dáng cùng nhau',
         index: '03',
-        caption: 'Anh mong là dù có chuyện gì thì em vẫn nở nụ cười.',
+        caption: 'Còn tấm này cho fan ké một góc nha.',
       },
     ],
   },
   listening: {
-    chapter: { number: '03', label: 'Những lời em nói' },
-    title: 'Anh thích trò chuyện cùng em.',
-    intro:
-      'Tính anh hay quên lắm, nhiều khi mọi người nói gì, năm phút sau anh lại quên mất. Nhưng mà những lời em nói, từ câu chuyện dài em kể đến những lời nói vu vơ, anh đều nhớ cả.',
+    title: '“Em về Đà Nẵng chưa?”',
+    intro: 'Lâu lâu nghe em bảo sắp từ Huế về Đà Nẵng là anh lại rủ em đi chơi. Mà anh cũng hay ghê, cứ rủ em trước rồi mới ngồi nghĩ coi đi đâu.',
     quotes: [
-      'Anh thích nụ cười của em mỗi khi nói về điều mà em thích.',
-      'Anh thích cả những lúc mình chẳng biết nên đi đâu nữa, rồi cuối cùng lại cùng nhau ra biển.',
-      'Có những ngày anh chỉ mong em đừng quá mệt, nhớ chăm sóc bản thân và dành cho mình một chút bình yên.',
+      'Có mấy bữa hai đứa nghĩ hoài không biết đi đâu, xong rồi lại ra biển.',
+      'Giờ mà hỏi anh mấy bữa đó nói chuyện gì thì chắc anh không nhớ hết đâu.',
+      'Mà anh nhớ là bữa nào đi về cũng thấy vui.',
     ],
   },
-  doubt: {
-    chapter: { number: '04', label: 'Một khoảng lặng nho nhỏ' },
-    title: 'Anh đã do dự rất lâu',
+  behindScenes: {
+    title: 'Em còn nhớ bữa này không?',
     lines: [
-      'Anh đã sợ, anh sợ nói ra rồi thì những khoảnh khắc tuyệt vời đó sẽ không còn nữa.',
-      'Không biết em có để ý không, những bài nhạc anh viết ra đều là những lời anh muốn gửi đến em.',
-      'Hôm nay anh đã hỏi con tim mình, nó nói rằng nếu anh im lặng, anh sẽ phải tiếc nuối.',
+      'Ban đầu anh tính bỏ mấy tấm hình vô thôi, mà lúc tìm hình anh thấy lại cái video này.',
+      'Nhìn hai đứa cứ loay hoay đổi kiểu, anh ngồi coi một mình mà cũng mắc cười.',
     ],
-    note: 'Và đây là lần anh chọn lắng nghe trái tim mình.',
+    note: 'Nên thôi, cho em coi lại luôn.',
   },
   video: {
-    chapter: 'Một thước phim anh luôn giữ',
+    chapter: 'Bữa hai đứa đi chụp hình',
     src: memoryVideo,
-    poster: secondPhoto,
-    caption: 'Anh thực sự yêu khoảnh khắc này',
+    poster: new URL('../image/khung-phim.jpg', import.meta.url).href,
+    caption: 'Nhìn cũng ngầu đó chứ.',
   },
-  confession: {
-    chapter: 'Những gì anh muốn nói đều gói gọn ở đây.',
+  letter: {
+    chapter: 'Gửi người đẹp,',
+    route: 'Từ Đà Nẵng gửi ra Huế',
     lines: [
-      'Anh thật sự thích em.',
-      'Liệu em có thể cho anh một cơ hội được tìm hiểu em một cách nghiêm túc không? Hãy nhắn cho anh nếu em đồng ý.',
-      'Nếu em không đồng ý thì có thể giữ im lặng. Anh sẽ hiểu đó là lời từ chối, và luôn tôn trọng cảm xúc của em.',
+      'Anh cảm ơn em vì khoảng thời gian vừa qua nha. Mấy bữa đi chơi với em, anh thích nhất là được ngồi nghe em kể chuyện. Nghe em hào hứng kể hôm đó đi học có gì vui, anh cũng thấy vui lây.',
+      'Ở ngoài Huế, bữa nào có chuyện gì buồn mà muốn kể thì em cứ nhắn anh nha. Chuyện vui anh nghe được thì chuyện buồn anh cũng nghe được mà.',
+      'À, còn chuyện này anh muốn nhắn cô điều dưỡng tương lai một chút nè. Anh biết em muốn học cho tốt, mà em cứ hay thức khuya rồi còn bỏ bữa nữa. Học thì cứ cố gắng, nhưng mà đừng cố quá sức nha.',
+      'Bận mấy thì em cũng nhớ ăn đúng bữa nha. Tối học xong rồi thì nghỉ sớm một chút. Sau này em còn chăm sóc cho bao nhiêu người, giờ nhớ chăm sóc cho mình nữa đó.',
+      'Anh mong là em sẽ luôn lạc quan, ngày nào cũng có chuyện vui để cười. Thấy người đẹp cười là fan vui rồi.',
     ],
-    closing: 'Cảm ơn em đã dành thời gian xem đến tận đây, đó là tất cả những gì anh muốn nói.',
+    closing: 'fan gửi người đẹp',
   },
   music: {
     game: {
@@ -98,7 +93,7 @@ export const story = {
     },
     notebook: {
       src: notebookMusic,
-      label: 'Nhạc nền River Romance',
+      label: 'Nhạc nền cuốn sổ',
     },
   },
 }

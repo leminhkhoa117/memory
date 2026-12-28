@@ -1,33 +1,24 @@
+import { BIRTHDAY } from './keepsakes'
+
 const puzzleContent = {
-  // Đáp án ẩn: ngày sinh 06/01 -> 4 chữ số theo thứ tự.
-  answer: ['0', '6', '0', '1'],
   intro: {
-    eyebrow: 'Một trò chơi nhỏ',
-    title: 'Những mảnh ký ức lạc chỗ',
+    title: 'Dãy số thất lạc',
     lines: [
-      'Trên mặt bàn cũ còn sót lại vài món đồ chẳng còn nguyên vẹn.',
-      'Ghép chúng lại đi, sẽ có một con số hiện ra.',
+      'Cuốn sổ này bị khóa. Trên bàn chỉ còn tám món đồ và một mẩu giấy ghi vội:',
+      '“Cứ hai món ghép lại sẽ hiện ra một con số.”',
     ],
-    steps: [
-      { index: '01', text: 'Kéo từng mảnh lại gần nhau, đúng chỗ thì nó sẽ sáng lên.' },
-      { index: '02', text: 'Đủ hai mảnh sẽ thành một chữ số, tất cả bốn lần như vậy.' },
-      { index: '03', text: 'Quay đúng dãy số vừa tìm được để mở khoá.' },
-    ],
-    note: 'Không có giới hạn thời gian, cứ từ từ.',
-    cta: 'Bắt đầu',
+    cta: 'Tìm mật mã',
   },
-  eyebrow: 'Trước khi bắt đầu',
-  title: 'Những mảnh ký ức lạc chỗ',
-  hint: 'Đâu đó trong những mảnh ghép này, một con số đang chờ được tìm ra…',
-  trayLabel: 'Khay kết quả',
+  title: 'Dãy số thất lạc',
+  hint: 'Chạm hoặc kéo hai món đồ lên tờ giấy ở giữa.',
+  trayLabel: 'Mật mã',
   hintButtonLabel: 'Gợi ý',
-  dialLabel: 'Quay số để xác nhận',
-  dialHelper: 'Quay lần lượt từng số theo đúng thứ tự trên khay.',
-  successTitle: '06 · 01',
-  successLine: 'Ngày một cô gái xinh đẹp được sinh ra đời.',
-  successPrompt:
-    'Bạn đã hoàn thành trò chơi và mở khoá thành công cuốn sổ bí mật, bạn có muốn mở cuốn sổ bí mật không?',
-  cta: 'Mở cuốn sổ bí mật',
+  dialLabel: 'Thử mở khóa',
+  dialHelper: 'Chạm lần lượt vào bốn số vừa tìm được.',
+  successTitle: BIRTHDAY,
+  successLine: 'Chúc mừng người đẹp đã mở khoá thành công cuốn sổ bí mật.',
+  successPrompt: ' Tiếp theo chúng ta sẽ xem cuốn sổ có gì trong đó nhé!',
+  cta: 'Mở cuốn sổ',
 }
 
 export default puzzleContent

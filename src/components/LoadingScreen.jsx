@@ -1,4 +1,5 @@
 import { motion as Motion } from 'framer-motion'
+import { BookLock } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 function preloadAsset(src) {
@@ -63,11 +64,9 @@ function LoadingScreen({ assets, onComplete }) {
       exit={{ opacity: 0, transition: { duration: 0.65, ease: 'easeInOut' } }}
     >
       <div className="loading-screen__mark" aria-hidden="true">
-        <span>A</span>
-        <i />
-        <span>E</span>
+        <BookLock size={38} strokeWidth={1.4} />
       </div>
-      <p className="loading-screen__label">Đang mở một câu chuyện nhỏ</p>
+      <p className="loading-screen__label">Đang tìm manh mối…</p>
       <div
         className="loading-screen__track"
         role="progressbar"

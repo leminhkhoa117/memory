@@ -1,134 +1,87 @@
-import { animate, motion as Motion, useMotionValue, useTransform } from 'framer-motion'
-import { useEffect, useMemo, useRef } from 'react'
+import { animate, motion as Motion, useMotionValue, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 import KeepsakeShape from './KeepsakeShape'
 
-const SNAP_SPRING = { type: 'spring', stiffness: 340, damping: 26, mass: 0.7 }
-const RETURN_TWEEN = { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+// On a phone the two banks of pieces wrap around the top and bottom of the sheet.
+const portraitSlots = [
+  [0.18, 0.16], [0.5, 0.16], [0.82, 0.16], [0.13, 0.5],
+  [0.87, 0.5], [0.18, 0.84], [0.5, 0.84], [0.82, 0.84],
+]
+const landscapeSlots = [
+  [0.1, 0.26], [0.28, 0.26], [0.72, 0.26], [0.9, 0.26],
+  [0.1, 0.74], [0.28, 0.74], [0.72, 0.74], [0.9, 0.74],
+]
 
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
-
-function KeepsakeItem({
-  item,
-  metrics,
-  target,
-  tolerance,
-  glowRange,
-  isPlaced,
-  isAbsorbing,
-  isHinted,
-  roundKey,
-  boardRef,
-  onPlace,
-}) {
-  const width = item.size.w * metrics.unit
-  const height = item.size.h * metrics.unit
-
-  const home = useMemo(() => {
-    const halfW = width / 2
-    const halfH = height / 2
-    return {
-      x: clamp(item.home.x * metrics.width, halfW + 8, Math.max(halfW + 8, metrics.width - halfW - 8)),
-      y: clamp(item.home.y * metrics.height, halfH + 8, Math.max(halfH + 8, metrics.height - halfH - 8)),
-    }
-  }, [item.home.x, item.home.y, metrics.width, metrics.height, width, height])
-
+export default function KeepsakeItem({ piece, metrics, placed, hinted, boardRef, onTry }) {
+  const { width, height, unit, portrait } = metrics
+  const [left, top] = (portrait ? portraitSlots : landscapeSlots)[piece.slot]
   const x = useMotionValue(0)
   const y = useMotionValue(0)
+  const dragged = useRef(false)
+  const reduced = useReducedMotion()
+  const homeX = width * left
+  const homeY = height * top
+  const targetX = width / 2 + (piece.x + piece.width / 2 - 80) * unit
+  const targetY = height / 2 + (piece.y + piece.height / 2 - 100) * unit
+  const pieceWidth = piece.width * unit
+  const pieceHeight = piece.height * unit
+  const buttonWidth = Math.max(44, pieceWidth)
+  const buttonHeight = Math.max(44, pieceHeight)
 
-  const homeRef = useRef(home)
-  homeRef.current = home
-  const targetRef = useRef(target)
-  targetRef.current = target
-  const placedRef = useRef(isPlaced)
-  placedRef.current = isPlaced
-
-  // Board đổi kích thước: đặt lại vật về chỗ cũ (hoặc về đúng đích nếu đã khoá).
   useEffect(() => {
-    if (!metrics.width || !metrics.height) {
+    if (!placed) {
+      x.jump(0)
+      y.jump(0)
       return
     }
+    const transition = reduced ? { duration: 0 } : { type: 'spring', stiffness: 350, damping: 30 }
+    animate(x, targetX - homeX, transition)
+    animate(y, targetY - homeY, transition)
+  }, [x, y, homeX, homeY, placed, targetX, targetY, reduced])
 
-    if (placedRef.current && targetRef.current) {
-      x.set(targetRef.current.x)
-      y.set(targetRef.current.y)
-      return
-    }
-
-    x.set(home.x)
-    y.set(home.y)
-  }, [home.x, home.y, metrics.width, metrics.height, x, y])
-
-  // Sau mỗi lần khoá được một số, mọi kỷ vật trôi về lại mặt bàn.
-  useEffect(() => {
-    if (roundKey === 0) {
-      return
-    }
-    animate(x, homeRef.current.x, RETURN_TWEEN)
-    animate(y, homeRef.current.y, RETURN_TWEEN)
-  }, [roundKey, x, y])
-
-  const glow = useTransform([x, y], ([currentX, currentY]) => {
-    const point = targetRef.current
-    if (!point) {
-      return 0
-    }
-    const distance = Math.hypot(currentX - point.x, currentY - point.y)
-    if (distance >= glowRange) {
-      return 0
-    }
-    if (distance <= tolerance) {
-      return 1
-    }
-    return 1 - (distance - tolerance) / (glowRange - tolerance)
-  })
-
-  const handleDragEnd = () => {
-    const point = targetRef.current
-    if (!point || placedRef.current) {
-      return
-    }
-
-    const distance = Math.hypot(x.get() - point.x, y.get() - point.y)
-    if (distance > tolerance) {
-      return
-    }
-
-    animate(x, point.x, SNAP_SPRING)
-    animate(y, point.y, SNAP_SPRING)
-    onPlace(item.id)
+  const tryPiece = () => {
+    if (onTry(piece.id)) return
+    const transition = { duration: reduced ? 0 : 0.28 }
+    animate(x, 0, transition)
+    animate(y, 0, transition)
   }
 
   return (
-    <Motion.div
-      className={`keepsake${isPlaced ? ' keepsake--placed' : ''}${isHinted ? ' keepsake--hinted' : ''}`}
+    <Motion.button
+      type="button"
+      className={`keepsake${placed ? ' keepsake--placed' : ''}${hinted ? ' keepsake--hinted' : ''}`}
+      aria-label={piece.label}
+      disabled={placed}
       style={{
-        x,
-        y,
-        rotate: isPlaced ? 0 : item.tilt,
-        width,
-        height,
-        marginLeft: -width / 2,
-        marginTop: -height / 2,
+        x, y, left: homeX - buttonWidth / 2, top: homeY - buttonHeight / 2,
+        width: buttonWidth, height: buttonHeight,
       }}
-      drag={!isPlaced}
+      initial={false}
+      animate={{ rotate: placed ? 0 : piece.tilt }}
+      drag={!placed}
       dragConstraints={boardRef}
       dragElastic={0.03}
       dragMomentum={false}
-      onDragEnd={handleDragEnd}
-      whileDrag={{ scale: 1.07, zIndex: 40 }}
-      animate={{ opacity: isAbsorbing ? 0 : 1, scale: isAbsorbing ? 0.6 : 1 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      role="img"
-      aria-label={item.label}
+      onPointerDown={() => { dragged.current = false }}
+      onDragStart={() => { dragged.current = true }}
+      onDragEnd={() => {
+        const dx = x.get() + homeX - width / 2
+        const dy = y.get() + homeY - height / 2
+        if (Math.abs(dx) <= 112 * unit + 14 && Math.abs(dy) <= 130 * unit + 14) {
+          tryPiece()
+        } else {
+          animate(x, 0, { duration: reduced ? 0 : 0.3 })
+          animate(y, 0, { duration: reduced ? 0 : 0.3 })
+        }
+      }}
+      onClick={event => {
+        if (!dragged.current || event.detail === 0) tryPiece()
+      }}
+      whileDrag={{ scale: 1.07, rotate: 0, zIndex: 40 }}
     >
-      {target && !isPlaced && (
-        <Motion.span className="keepsake__glow" style={{ opacity: glow }} aria-hidden="true" />
-      )}
-      <span className="keepsake__art" aria-hidden="true">
-        <KeepsakeShape name={item.shape} />
+      <span className="keepsake__art" style={{ width: pieceWidth, height: pieceHeight }}>
+        <KeepsakeShape piece={piece} />
       </span>
-    </Motion.div>
+    </Motion.button>
   )
 }
-
-export default KeepsakeItem

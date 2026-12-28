@@ -1,5 +1,6 @@
 import { motion as Motion } from 'framer-motion'
 import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import ParticleField from '../ParticleField'
 import '../../styles/start.css'
 
@@ -44,40 +45,41 @@ function StartScreen({ content, onStart }) {
         initial="hidden"
         animate={isLeaving ? 'hidden' : 'visible'}
       >
-        <Motion.p className="start__eyebrow" variants={item}>
-          {content.eyebrow}
-        </Motion.p>
-
-        <Motion.h1 className="start__title" variants={item}>
-          {content.title}
-        </Motion.h1>
-
-        <div className="start__lines">
+        <Motion.div className="start__book" variants={item}>
+          <div className="start__cover" aria-hidden="true">
+            <svg viewBox="0 0 240 240" className="start__compass" fill="none" stroke="currentColor">
+              <circle cx="120" cy="120" r="90" />
+              <circle cx="120" cy="120" r="95" strokeDasharray="1 5.22" strokeWidth="5" />
+              <circle cx="120" cy="120" r="100" />
+              <circle cx="120" cy="120" r="66" strokeDasharray="3 5" />
+              {Array.from({length: 8}, (_, i) => (
+                <g key={i} transform={`rotate(${i * 45} 120 120)`}>
+                  <path d="M120 10L107 93L120 120L133 93Z" />
+                  <path d="M120 10V120L107 93Z" fill="currentColor" />
+                  <path d="M85 36L83 49L95 56L82 54L75 66L77 52L65 45L79 47Z" fill="currentColor" stroke="none" />
+                </g>
+              ))}
+            </svg>
+            <div className="start__lock">
+              {[0, 1, 2, 3].map(i => <span key={i}>?</span>)}
+            </div>
+          </div>
+        </Motion.div>
+        <div className="start__message">
+          <Motion.h1 className="start__title" variants={item}>
+            {content.title}
+          </Motion.h1>
           {content.lines.map((line) => (
             <Motion.p className="start__line" key={line} variants={item}>
               {line}
             </Motion.p>
           ))}
+          <Motion.div variants={item}>
+            <button type="button" className="start__cta" onClick={handleStart}>
+              {content.cta} <ArrowRight size={19} aria-hidden="true" />
+            </button>
+          </Motion.div>
         </div>
-
-        <Motion.span className="start__rule" variants={item} aria-hidden="true" />
-
-        <ol className="start__steps">
-          {content.steps.map((step) => (
-            <Motion.li className="start__step" key={step.index} variants={item}>
-              <span className="start__step-index">{step.index}</span>
-              <span className="start__step-text">{step.text}</span>
-            </Motion.li>
-          ))}
-        </ol>
-
-        <Motion.div className="start__action" variants={item}>
-          <button type="button" className="start__cta" onClick={handleStart}>
-            {content.cta}
-            <span className="start__cta-pulse" aria-hidden="true" />
-          </button>
-          <p className="start__note">{content.note}</p>
-        </Motion.div>
       </Motion.div>
 
       {/* Vệt sáng quét ngang lúc rời màn hình, như bụi bay lên khi mở hộp cũ. */}

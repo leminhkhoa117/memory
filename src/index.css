@@ -1,4 +1,5 @@
-@import '@fontsource/patrick-hand/400.css';
+@import '@fontsource/mali/latin-500.css';
+@import '@fontsource/mali/vietnamese-500.css';
 @import '@fontsource/dancing-script/600.css';
 @import '@fontsource/dancing-script/700.css';
 @import '@fontsource/lora/400.css';
@@ -12,6 +13,7 @@
 @tailwind utilities;
 
 :root {
+  --handwriting: 'Mali', 'Nunito Sans', sans-serif;
   color: #f9f1e8;
   background: #110d0f;
   font-family: 'Nunito Sans', sans-serif;

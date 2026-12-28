@@ -129,7 +129,8 @@
 }
 
 .start__line + .start__line {
-  font: 400 clamp(1.3rem, 2vw, 1.55rem)/1.4 'Patrick Hand', cursive;
+  font: 500 clamp(1.125rem, 1.8vw, 1.375rem)/1.5 var(--handwriting);
+  text-wrap: balance;
   color: #f4d298;
   margin-top: 14px;
 }

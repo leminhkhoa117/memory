@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .notebook {
-  --nb-hand: 'Patrick Hand', 'Segoe Print', cursive;
+  --nb-hand: var(--handwriting);
   --nb-script: 'Dancing Script', cursive;
   position: fixed;
   inset: 0;
@@ -192,7 +192,7 @@
 .nb-paper__note {
   margin: 0 0 12px;
   font-family: var(--nb-hand);
-  font-size: clamp(12px, calc(19px * var(--nb-scale)), 19px);
+  font-size: clamp(12px, calc(17px * var(--nb-scale)), 17px);
   line-height: 1.62;
   color: rgba(70, 59, 45, 0.9);
 }
@@ -457,7 +457,7 @@
   z-index: 2;
   display: block;
   font-family: var(--nb-hand);
-  font-size: clamp(13px, calc(20px * var(--nb-scale)), 20px);
+  font-size: clamp(12px, calc(17px * var(--nb-scale)), 17px);
   line-height: 1.5;
   text-align: left;
   color: rgba(58, 48, 35, 0.94);
@@ -1190,7 +1190,7 @@
 
 .letter-sheet__chapter {
   margin: 0 0 18px;
-  font-family: var(--nb-hand, 'Patrick Hand', cursive);
+  font-family: var(--nb-hand);
   font-size: 0.78rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -1200,8 +1200,8 @@
 .letter-sheet__line {
   position: relative;
   margin: 0 0 14px;
-  font-family: var(--nb-hand, 'Patrick Hand', cursive);
-  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  font-family: var(--nb-hand);
+  font-size: clamp(1rem, 3.4vw, 1.0625rem);
   line-height: 1.5;
   color: rgba(63, 53, 39, 0.94);
 }
@@ -1250,7 +1250,7 @@
   transform: translateX(-50%);
   margin: 0;
   white-space: nowrap;
-  font-family: var(--nb-hand, 'Patrick Hand', cursive);
+  font-family: var(--nb-hand);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
   color: rgba(226, 214, 189, 0.6);
@@ -1290,7 +1290,7 @@
 @media (max-width: 840px) and (max-height: 780px), (max-width: 720px), (max-height: 700px) {
   .letter-sheet { padding: 20px clamp(16px, 4vw, 28px); }
   .letter-sheet__chapter { margin-bottom: 10px; }
-  .letter-sheet__line { font-size: clamp(1rem, 3.4vw, 1.125rem); line-height: 1.45; margin-bottom: 10px; }
+  .letter-sheet__line { font-size: clamp(0.9375rem, 3.4vw, 1rem); line-height: 1.5; margin-bottom: 10px; }
   .letter-sheet__closing { margin-top: 12px; padding-top: 10px; }
 }
 
@@ -1304,6 +1304,9 @@
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
+  .nb-paper__title { margin-bottom: 10px; }
+  .nb-paper__note { line-height: 1.5; }
+  .nb-paper__closing { margin-top: 8px; padding-top: 8px; }
   .nb-scraps { padding: 6px 8px; }
   .nb-scrap__text { line-height: 1.35; }
 
